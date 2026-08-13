@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.DS_Store
+.env
+
+# Private document-specific PII inventory
+data/known_entities.json
+data/known_entities.private.json

@@ -1,0 +1,6 @@
+{
+  "person_names": ["John Doe", "Jane Smith"],
+  "company_names": ["Example Industries Limited", "Sample Advisory LLP"],
+  "addresses": ["101 Example Street, Pune – 411001, Maharashtra, India"],
+  "ignore_companies": ["Private Limited", "Limited", "Bank", "Trust"]
+}
