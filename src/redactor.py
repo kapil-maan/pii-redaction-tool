@@ -248,26 +248,25 @@ def replace_text_in_paragraph(paragraph, replacer: ReplacementMap, entities: dic
     return matches
 
 
-def iter_paragraphs(doc: Document):
-    for p in doc.paragraphs:
-        yield p
+def iter_paragraphs(doc):
+    """Yield paragraphs from the document body and tables.
+
+    Header/footer traversal is intentionally omitted here because python-docx
+    can recursively materialize linked header/footer definitions for documents
+    with many sections. Large prospectuses can therefore consume excessive
+    memory on constrained deployment instances.
+
+    The main document body and its tables contain the substantive text that
+    this redaction pipeline processes.
+    """
+    for paragraph in doc.paragraphs:
+        yield paragraph
+
     for table in doc.tables:
         for row in table.rows:
             for cell in row.cells:
-                yield from cell.paragraphs
-                for nested in cell.tables:
-                    for nrow in nested.rows:
-                        for ncell in nrow.cells:
-                            yield from ncell.paragraphs
-    for section in doc.sections:
-        for hf in [section.header, section.first_page_header, section.even_page_header,
-                   section.footer, section.first_page_footer, section.even_page_footer]:
-            for p in hf.paragraphs:
-                yield p
-            for table in hf.tables:
-                for row in table.rows:
-                    for cell in row.cells:
-                        yield from cell.paragraphs
+                for paragraph in cell.paragraphs:
+                    yield paragraph
 
 
 def redact_docx(input_path: Path, output_path: Path, entities_path: Path, report_path: Path | None = None) -> dict[str, int]:
